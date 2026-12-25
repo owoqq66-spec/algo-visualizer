@@ -71,6 +71,13 @@ const algos = [
     category: '資料結構',
     link: '/dsu',
     desc: '快速合併群體與查詢從屬關係，支援路徑壓縮 (Path Compression) 與按大小合併 (Union by Size)。'
+  },
+  {
+    id: 'bfs',
+    title: '廣度優先搜尋 (BFS)',
+    category: '圖論',
+    link: '/bfs',
+    desc: '利用 Queue 逐層擴散尋找無權圖最短路徑，涵蓋節點圖與 2D 網格迷宮版本。'
   }
 ]
 

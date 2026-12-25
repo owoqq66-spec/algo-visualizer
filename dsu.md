@@ -2,7 +2,7 @@
 import DsuVisualizer from './components/DsuVisualizer.vue'
 </script>
 
-# Disjoint Set Union 並查集
+# 並查集(Disjoint Set Union)
 
 <DsuVisualizer />
 
