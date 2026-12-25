@@ -1,6 +1,22 @@
 import { defineConfig } from 'vitepress'
 
+const algoSidebar = [
+  {
+    text: '🔍 搜尋演算法',
+    items: [{ text: '二分搜尋法', link: '/binary-search' }]
+  },
+  {
+    text: '🧱 資料結構',
+    items: [{ text: '並查集 (DSU)', link: '/dsu' }]
+  },
+  {
+    text: '🌊 圖論演算法',
+    items: [{ text: '廣度優先搜尋 (BFS)', link: '/bfs' }]
+  }
+]
+
 export default defineConfig({
+  base: '/algo-visualizer/',
   title: "演算法視覺化",
   description: "Algo Visualizer",
   themeConfig: {
@@ -11,51 +27,12 @@ export default defineConfig({
       { text: '開發日誌', link: '/dev-log' }
     ],
 
-    // 2. 左側側邊欄 (Sidebar) - 加入分類
-// 2. 左側側邊欄 (Sidebar) - 改成物件格式，只在教學頁顯示
+    // 2. 左側側邊欄 (Sidebar) - 僅在大廳與教學頁顯示
     sidebar: {
-      '/binary-search': [
-        {
-          text: '🔍 搜尋演算法',
-          items: [{ text: '二分搜尋法', link: '/binary-search' }]
-        },
-        {
-          text: '🧱 資料結構',
-          items: [{ text: '並查集 (DSU)', link: '/dsu' }]
-        },
-        {
-          text: '🌊 圖論演算法',
-          items: [{ text: '廣度優先搜尋 (BFS)', link: '/bfs' }]
-        }
-      ],
-      '/dsu': [
-        {
-          text: '🔍 搜尋演算法',
-          items: [{ text: '二分搜尋法', link: '/binary-search' }]
-        },
-        {
-          text: '🧱 資料結構',
-          items: [{ text: '並查集 (DSU)', link: '/dsu' }]
-        },
-        {
-          text: '🌊 圖論演算法',
-          items: [{ text: '廣度優先搜尋 (BFS)', link: '/bfs' }]
-        }
-      ],
-      '/bfs': [
-        {
-          text: '🔍 搜尋演算法',
-          items: [{ text: '二分搜尋法', link: '/binary-search' }]
-        },
-        {
-          text: '🧱 資料結構',
-          items: [{ text: '並查集 (DSU)', link: '/dsu' }]
-        },
-        {
-          text: '🌊 圖論演算法',
-          items: [{ text: '廣度優先搜尋 (BFS)', link: '/bfs' }]
-        }
-      ]
+      '/algorithms': algoSidebar,
+      '/binary-search': algoSidebar,
+      '/dsu': algoSidebar,
+      '/bfs': algoSidebar
     },
 
     socialLinks: [
@@ -63,5 +40,3 @@ export default defineConfig({
     ]
   }
 })
-
-

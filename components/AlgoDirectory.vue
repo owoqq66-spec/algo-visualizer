@@ -30,7 +30,7 @@
       <a 
         v-for="algo in filteredAlgos" 
         :key="algo.id" 
-        :href="algo.link" 
+        :href="withBase(algo.link)" 
         class="algo-card"
       >
         <div class="card-header">
@@ -50,6 +50,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { withBase } from 'vitepress'
 
 const searchQuery = ref('')
 const activeCategory = ref('全部')
@@ -113,5 +114,3 @@ const filteredAlgos = computed(() => {
 
 .no-result { text-align: center; padding: 3rem; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); border-radius: 12px; }
 </style>
-
-
