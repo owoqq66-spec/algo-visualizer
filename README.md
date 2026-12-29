@@ -1,46 +1,57 @@
-# algo-visualizer
-快速連結
-- [線上展示站點](https://owoqq66-spec.github.io/algo-visualizer/)
-- [雲端開發環境](https://github.com/codespaces)
-- [自動化部署](https://github.com/owoqq66-spec/algo-visualizer/actions)
+# 演算法視覺化教材 (Algo Visualizer)
 
-## 開工步驟
-- npm run docs:dev
-## 收工步驟
-git add .
-git commit -m "docs: （今天的進度）"
-git push
+🌐 **線上網站**：[https://owoqq66-spec.github.io/algo-visualizer/](https://owoqq66-spec.github.io/algo-visualizer/)
 
-## Markdown語法救援
-
-### 來自：<https://sam.webspace.tw/2020/01/10/Markdown%20%E5%B8%B8%E7%94%A8%E8%AA%9E%E6%B3%95%E6%95%B4%E7%90%86/>
-
-
-**粗體字** 或 __粗體字__  
-*斜體字* 或 _斜體字_  
-<u>底線</u>  
-~~刪除線~~  
-`文字凸顯`  
-> 引言，若要換行，結尾要加 `兩個空白`  
-> 這是新的一行
-
-網址連結<https://www.google.com>  
-[連結文字](https://www.google.com)
+一個以繁體中文撰寫、結合「圖形動畫」與「C++ 逐行除錯器」的互動式演算法學習網站，支援直接貼上 OJ 測資觀察資料結構的動態變化。
 
 ---
-分隔線
 
-$y=ax+b$
+## 專案目的
 
+理解演算法的核心在於看懂它實際在做什麼，而不是死背程式碼模板。透過視覺化來學習非常有效，但教學影片的測資是固定的，無法自己代入資料測試；而網路上現有的演算法視覺化網站大多只有英文介面。因此建立了這個繁體中文的互動式視覺化網站，讓學習者可以邊看原理、邊丟測資驗證。
 
-```c++
-// C++
-include <bits/stdc++.h>
-using namespace std;
-int main(){
-    int n;
-    cin >> n;
-}
+## 目標受眾與學習定位
+
+- **適合對象**：剛接觸演算法的初學者（不需先具備演算法基礎，適合用來建立直覺）。
+- **內容定位**：偏向**演算法啟蒙與基礎概念理解**，協助看懂演算法的運作邏輯與實際執行流程，而非進階題庫刷題網站。
+
+## 目前收錄單元
+
+| 分類 | 演算法 | 互動亮點 | 直連頁面 |
+| :--- | :--- | :--- | :--- |
+| 搜尋 | 二分搜尋法 (Binary Search) | 自動排序、`L / Mid / R` 指標夾擠動態 | [前往學習](https://owoqq66-spec.github.io/algo-visualizer/binary-search) |
+| 資料結構 | 並查集 (DSU) | 動態樹狀結構、可即時開關「路徑壓縮」與「按大小合併」 | [前往學習](https://owoqq66-spec.github.io/algo-visualizer/dsu) |
+| 圖論 | 廣度優先搜尋 (BFS) | 支援節點圖 (Graph) 與 2D 迷宮 (Grid) 最短路徑追蹤 | [前往學習](https://owoqq66-spec.github.io/algo-visualizer/bfs) |
+
+## 快速操作手冊
+
+1. **輸入測資**：依各頁提示貼上類似 OJ 題目的測資格式並點選「套用測資」（頁面皆附預設測資可直接測試）。
+2. **控制執行節奏**：使用「上一步／下一步」逐行檢視，或開啟「自動播放」（支援 `1x / 2x / 4x` 倍速）；勾選「僅顯示關鍵步驟」可略過迴圈判斷等細節，聚焦於主要狀態變化。
+3. **雙模式對照**：
+   - **圖形視覺化**：即時繪製陣列、樹狀結構、圖或迷宮的變化過程。
+   - **除錯器模式 (Debugger)**：逐行高亮目前執行的 C++ 程式碼，同步呈現佇列、陣列與變數數值，貼近真實開發與除錯視角。
+
+## 人機協作與分工說明
+
+本專案採明確的人機分工策略：
+
+- **前端架構與排版（AI 協助）**：考量目前目標在於演算法學習與教材設計，不投入過多時間從零學習網頁架設，因此將前端元件實作、版面排版與框架除錯交由 AI 協助，並由作者主導互動規格（統一 OJ 測資格式、單行除錯器行為、關鍵步驟篩選）與最終驗收。
+- **教學文案與觀念設計（全手寫）**：
+  1. 作為自主學習專題，手寫才能確保真實的學習產出。
+  2. 透過用自己的話重新詮釋基礎演算法來強化基本功，並在撰寫過程中自行檢出觀念盲點。
+  3. 憑藉自學經驗掌握初學者容易卡關的痛點，精準分配各章節的教學份量與重點配比。
+
+## 後續開發規劃 (Roadmap)
+
+- [ ] **DFS（深度優先搜尋）**
+- [ ] **一維 DP（動態規劃）**
+
+---
+
+## 本機開發指令
+
+```bash
+npm run docs:dev       # 啟動本機開發預覽
+npx vitepress build    # 正式靜態打包檢查
+npx vitepress preview  # 預覽正式打包結果
 ```
-
-rm -rf .vitepress/components components && mkdir components && touch components/BinarySearchVisualizer.vue
